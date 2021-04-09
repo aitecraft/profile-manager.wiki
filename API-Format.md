@@ -112,7 +112,7 @@ This object has just two child objects:
 The most recent version in which the optimizer mods list was updated. It is very critical to ensure you keep this updated as it is used to know if the client should actually check if their optimizer mod is still supported or not. 
 
 ## `options`
-This is the list of all supported optimizer mods. It is simply a string, but think of it as an ID. The language file in the client is used to provide localization for this string.
+This is the list of all supported optimizer mods. It is simply a string array, but think of each string as an ID. The language file in the client is used to provide localization for these strings.
 
 Example:
 ```json
