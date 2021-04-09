@@ -1,11 +1,11 @@
-The file `config.json`, stored in the `resources` directory describes to the Profile Manager, information about the Modpack API (covered in a separate page, link will be added here when it's done), as well as the modpack profile and a few other things.
+The file `config.json`, stored in the `resources` directory describes to the Profile Manager, information about the [[Modpack API|API Format]], as well as the modpack profile and a few other things.
 
 [Click here for a complete example.](#complete-example)\
 Continue reading for detailed information about the config settings.
 
 # API Data
 
-The API Data is specified by a JSON Object, with key `api`. This object has 2 strings, with keys `endpoint` and `index`. The strings point to your modpack's Profile Manager API URL. Information on configuring the API itself will be available later.
+The API Data is specified by a JSON Object, with key `api`. This object has 2 strings, with keys `endpoint` and `index`. The strings point to your modpack's Profile Manager API URL. Information on configuring the API itself is available [[here|API Format]].
 
 Example:
 ```json
