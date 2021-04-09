@@ -1,4 +1,4 @@
-The API is pretty much what makes the Profile Manager work. It gives information on how to install Fabric, where the mod files are (the Files API), the latest modpack version, supported optimizer mods and a bit of additional information.
+The API is pretty much what makes the Profile Manager work. It gives information on how to install Fabric, where the mod files are (the [[Files API|Files API Format]]), the latest modpack version, supported optimizer mods and a bit of additional information.
 
 [Click here for a complete example.](#complete-example)\
 Continue reading for detailed information about the API Parameters.
@@ -35,7 +35,7 @@ This is the value that declares the latest version of the modpack. It must be a 
 Example: `"latest_version": 6`
 
 # Files API
-The Files API (covered in a separate page, link will be added here when it's done) is what gives details to the client about the modpack files. This object is just like the API Data object in the `config.json`.
+The [[Files API|Files API Format]] is what gives details to the client about the modpack files. This object is just like the API Data object in the `config.json`.
 
 Example:
 ```json
