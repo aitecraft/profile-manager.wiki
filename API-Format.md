@@ -6,13 +6,13 @@ Continue reading for detailed information about the API Parameters.
 # Metadata
 Unlike the `config.json` which is bundled with the client and is also very unlikely to change in any breaking way, the API Format is definitely not finalized and is bound to change as we add more features. Thus, a metadata object is used to provide the API Format version.
 
-The current `api_format_version` is `-9`. If this value is not equal to the value stored in the client, the client will simply refuse to use any data from the API and immediately exit, asking the user to update the client.
+The current `api_format_version` is `-8`. If this value is not equal to the value stored in the client, the client will simply refuse to use any data from the API and immediately exit, asking the user to update the client.
 
 Example:
 
 ```json
 "metadata": {
-    "api_format_version": -9
+    "api_format_version": -8
 }
 ```
 
@@ -126,7 +126,7 @@ Example:
 ```json
 {
     "metadata": {
-        "api_format_version": -9
+        "api_format_version": -8
     },
     "other": {
         "source_repo": "https://github.com/aitecraft/profile-manager",
