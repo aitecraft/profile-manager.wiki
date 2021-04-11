@@ -11,6 +11,9 @@ Number, must be positive integer. The most recent version in which the file was 
 ### `url`
 String. The URL to download the file. This must be a direct link. You can use a CDN like Cloudinary to get free direct link URLs. The URL file name does not need to match the file name specified in the object key.
 
+### `hash`
+String. The SHA-256 hash of the file. The hash string must be prefixed by `0x`.
+
 ## Files API Optional Fields
 
 ### `condition`
@@ -30,30 +33,36 @@ This object is used to define additional conditions for whether or not the clien
     "url": "https://my_modpack.com/files/mods/1.16.5/sodium-fabric-mc1.16.4-0.1.1-SNAPSHOT.jar",
     "condition": {
       "optimizer_mod": "caffeine_mc"
-    }
+    },
+    "hash": "0xFA99EAF696AD93A6FF5ACEFE1EF8C8F49CBAE21EE9A676535D10997FE9C09119"
   },
   "mods/optifabric-1.9.6.jar": {
     "last_updated_version": 4,
     "url": "https://my_modpack.com/files/mods/1.16.5/optifabric-1.9.6.jar",
     "condition": {
       "optimizer_mod": "optifine"
-    }
+    },
+    "hash": "0xF1EA88E5C2C3D53C9BC197598B69680D8EBD58DDEE205345DBAB56C4B1EC66CA"
   },
   "mods/fabric-api-0.32.0+1.16.jar": {
     "last_updated_version": 4,
-    "url": "https://my_modpack.com/files/mods/1.16.5/fabric-api-0.32.0_1.16.jar"
+    "url": "https://my_modpack.com/files/mods/1.16.5/fabric-api-0.32.0_1.16.jar",
+    "hash": "0xA7079732D33DF78367535B95094281F59D8E9602A0BE90889FE8CE7729D1124D"
   },
   "mods/CustomSkinLoader_Fabric-14.13-SNAPSHOT-214.jar": {
     "last_updated_version": 4,
-    "url": "https://my_modpack.com/files/mods/1.16.5/CustomSkinLoader_Fabric-14.13-SNAPSHOT-214.jar"
+    "url": "https://my_modpack.com/files/mods/1.16.5/CustomSkinLoader_Fabric-14.13-SNAPSHOT-214.jar",
+    "hash": "0x05B5602109C31CD883542410F68B632C846BA5208B995E21A221A7320EC8D96D"
   },
   "CustomSkinLoader/CustomSkinLoader.json": {
     "last_updated_version": 1,
-    "url": "https://my_modpack.com/files/CustomSkinLoader/CustomSkinLoader.json"
+    "url": "https://my_modpack.com/files/CustomSkinLoader/CustomSkinLoader.json",
+    "hash": "0x670294E8F2BC6EBC9C1604423F5A6C241449E8358EF2C8588C95E82A9871D70C"
   },
-  "config/sodium.json5": {
+  "config/sodium/sodium.json5": {
     "last_updated_version": 2,
-    "url": "https://my_modpack.com/files/config/sodium.json5"
+    "url": "https://my_modpack.com/files/config/sodium.json5",
+    "hash": "0x37D3F15B23E24CE62EA7673EBE2DCEEC26DCF91EC6F5B594697128AF773429FD"
   }
 }
 ```
