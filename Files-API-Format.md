@@ -1,7 +1,7 @@
 The Files API is used by the Profile Manager client to download and update the modpack files.
 
 # Files API Structure
-Unlike the `config.json` and API formats, the Files API has no fixed key names. Instead, the root object has many children objects, where the key name of each child corresponds to a single file. The key name is the file name itself (including path, relative to the modpack directory). So for a file `sodium.jar` inside the `mods` folder, the key name would be `mods/sodium.jar`. The value of this key, which is an object, then describes the file itself. The file object currently supports 3 fields, where 2 are required and 1 is optional.
+Unlike the `config.json` and API formats, the Files API has no fixed key names. Instead, the root object has many children objects, where the key name of each child corresponds to a single file. The key name is the file name itself (including path, relative to the modpack directory). So for a file `sodium.jar` inside the `mods` folder, the key name would be `mods/sodium.jar`. The value of this key, which is an object, then describes the file itself. The file object currently supports 3 fields, where 3 are required and 1 is optional.
 
 ## Files API Required Fields
 
