@@ -6,18 +6,18 @@ Continue reading for detailed information about the API Parameters.
 # Metadata
 Unlike the `config.json` which is bundled with the client and is also very unlikely to change in any breaking way, the API Format is definitely not finalized and is bound to change as we add more features. Thus, a metadata object is used to provide the API Format version.
 
-The current `api_format_version` is `-8`. If this value is not equal to the value stored in the client, the client will simply refuse to use any data from the API and immediately exit, asking the user to update the client.
+The current `api_format_version` is `-6`. If this value is not equal to the value stored in the client, the client will simply refuse to use any data from the API and immediately exit, asking the user to update the client.
 
 Example:
 
 ```json
 "metadata": {
-    "api_format_version": -8
+    "api_format_version": -6
 }
 ```
 
 # Other
-This object contains the URLs to the 2 websites that can be opened directly from the client.
+This object contains the URLs to the 3 websites that can be opened directly from the client.
 Unless you have modified the source code, we request you to use the default value of `source_repo`, which is the URL of this repository.
 
 Example:
@@ -25,7 +25,8 @@ Example:
 ```json
 "other": {
     "source_repo": "https://github.com/aitecraft/profile-manager",
-    "skin_changer": "https://my_modpack.com/skins/"
+    "skin_changer": "https://my_modpack.com/skins/",
+    "website": "https://my_modpack.com/"
 }
 ```
 
@@ -34,15 +35,20 @@ This is the value that declares the latest version of the modpack. It must be a 
 
 Example: `"latest_version": 6`
 
-# Files API
+# Files API Endpoint
 The [[Files API|Files API Format]] is what gives details to the client about the modpack files. This object is just like the API Data object in the `config.json`.
 
 Example:
 ```json
-"files_api": {
-    "endpoint": "https://my_modpack.com/pm/api/files/",
-    "index": "index.json"
-}
+"files_api_endpoint": "https://my_modpack.com/pm/api/files/index.json"
+```
+
+# Modrinth API Endpoint
+This specifies the root endpoint to the Modrinth API for use when processing `modrinth` provider files.
+
+Example:
+```json
+"modrinth_api_endpoint": "https://api.modrinth.com/api/v1/"
 ```
 
 # Fabric Configuration
@@ -87,8 +93,8 @@ Example:
     "install": true,
     "loader": {
         "snapshot": false,
-        "mc_version": "1.16.5",
-        "version": "0.11.2",
+        "mc_version": "1.17",
+        "version": "0.11.6",
         "apis": {
             "fabric_loader_list": {
                 "api_endpoint": "https://meta.fabricmc.net/v2/versions/loader/<mc_version>",
@@ -126,24 +132,23 @@ Example:
 ```json
 {
     "metadata": {
-        "api_format_version": -8
+        "api_format_version": -6
     },
     "other": {
         "source_repo": "https://github.com/aitecraft/profile-manager",
-        "skin_changer": "https://my_modpack.com/skins/"
+        "skin_changer": "https://my_modpack.com/skins/",
+        "website": "https://my_modpack.com/"
     },
     "latest_version": 6,
-    "files_api": {
-        "endpoint": "https://my_modpack.com/pm/api/files/",
-        "index": "index.json"
-    },
+    "files_api_endpoint": "https://my_modpack.com/pm/api/files/index.json",
+    "modrinth_api_endpoint": "https://api.modrinth.com/api/v1/",
     "fabric": {
         "last_updated_version": 4,
         "install": true,
         "loader": {
             "snapshot": false,
-            "mc_version": "1.16.5",
-            "version": "0.11.2",
+            "mc_version": "1.17",
+            "version": "0.11.6",
             "apis": {
                 "fabric_loader_list": {
                     "api_endpoint": "https://meta.fabricmc.net/v2/versions/loader/<mc_version>",
