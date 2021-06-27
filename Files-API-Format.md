@@ -1,12 +1,44 @@
 The Files API is used by the Profile Manager client to download and update the modpack files.
 
 # Files API Structure
-Unlike the `config.json` and API formats, the Files API has no fixed key names. Instead, the root object has many children objects, where the key name of each child corresponds to a single file. The key name is the file name itself (including path, relative to the modpack directory). So for a file `sodium.jar` inside the `mods` folder, the key name would be `mods/sodium.jar`. The value of this key, which is an object, then describes the file itself. The file object currently supports 3 fields, where 3 are required and 1 is optional.
+Unlike the `config.json` and API formats, the Files API has no fixed key names. Instead, the root object has many children objects, where the key name of each child corresponds to a single file. The key name is the file name itself (including path, relative to the modpack directory). So for a file `sodium.jar` inside the `mods` folder, the key name would be `mods/sodium.jar`. The value of this key, which is an object, then describes the file itself.
 
-## Files API Required Fields
+# Files API Required Fields
 
-### `last_updated_version`
+## `last_updated_version`
 Number, must be positive integer. The most recent version in which the file was updated.
+
+## Modrinth Provider
+You can choose to use [Modrinth](http://modrinth.com/) to provide the files for your modpack instead of hosting all the files yourself. You can use both providers in your API; you don't need to get everything from Modrinth.
+
+The `url` and `hash` fields are not required for the Modrinth Provider. The Profile Manager client will resolve both fields using the Modrinth API.
+
+Required fields are as follows:
+
+### `provider`
+This field is required if you want to use Modrinth. Set the value to `modrinth`.
+
+```json
+"provider": "modrinth"
+```
+
+### `mod_id`
+The user readable Mod ID for the mod in Modrinth. So, for something like Sodium, whose URL is `https://modrinth.com/mod/sodium`, the value would be `sodium`
+
+```json
+"mod_id": "lithium"
+```
+
+### `mod_version`
+The user readable version of the mod that will be part of your modpack. For releases with multiple files, only the "primary" file will be downloaded.
+
+```json
+"mod_version": "mc1.17-0.7.2"
+```
+
+## Self-provided
+
+If you don't want to use Modrinth for your mods, you will need to specify the `url` and `hash`. The `provider`, `mod_id` and `mod_version` fields are not required.
 
 ### `url`
 String. The URL to download the file. This must be a direct link. You can use a CDN like Cloudinary to get free direct link URLs. The URL file name does not need to match the file name specified in the object key.
@@ -26,6 +58,8 @@ This object is used to define additional conditions for whether or not the clien
 
 # Complete Example
 
+Note: This example is only to give you an idea of the API Format rather than being a useable mod list.
+
 ```json
 {
   "mods/sodium-fabric-mc1.16.4-0.1.1-SNAPSHOT.jar": {
@@ -35,6 +69,15 @@ This object is used to define additional conditions for whether or not the clien
       "optimizer_mod": "caffeine_mc"
     },
     "hash": "0xFA99EAF696AD93A6FF5ACEFE1EF8C8F49CBAE21EE9A676535D10997FE9C09119"
+  },
+  "mods/lithium-fabric-mc1.17-0.7.2.jar": {
+    "last_updated_version": 4,
+    "provider": "modrinth",
+    "mod_id": "lithium",
+    "mod_version": "mc1.17-0.7.2",
+    "condition": {
+      "optimizer_mod": "caffeine_mc"
+    }
   },
   "mods/optifabric-1.9.6.jar": {
     "last_updated_version": 4,
