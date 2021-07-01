@@ -56,6 +56,17 @@ This object is used to define additional conditions for whether or not the clien
 }
 ```
 
+Here, the file will be downloaded only if the user has selected the `caffeine_mc` optimizer mod option.
+
+**NEW!** You can use an array too, like this:
+```json
+"condition": {
+    "optimizer_mod": ["caffeine_mc", "lithium_only"]
+}
+```
+
+Here, the file will be downloaded if the user has selected either the `caffeine_mc` or the `lithium_only` optimizer mod option.
+
 # Complete Example
 
 Note: This example is only to give you an idea of the API Format rather than being a useable mod list.
@@ -76,7 +87,7 @@ Note: This example is only to give you an idea of the API Format rather than bei
     "mod_id": "lithium",
     "mod_version": "mc1.17-0.7.2",
     "condition": {
-      "optimizer_mod": "caffeine_mc"
+      "optimizer_mod": ["caffeine_mc", "lithium_only"]
     }
   },
   "mods/optifabric-1.9.6.jar": {
