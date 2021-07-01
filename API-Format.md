@@ -6,7 +6,7 @@ Continue reading for detailed information about the API Parameters.
 # Metadata
 Unlike the `config.json` which is bundled with the client and is also very unlikely to change in any breaking way, the API Format is definitely not finalized and is bound to change as we add more features. Thus, a metadata object is used to provide the API Format version.
 
-The current `api_format_version` is `-6`. If this value is not equal to the value stored in the client, the client will simply refuse to use any data from the API and immediately exit, asking the user to update the client.
+The current `api_format_version` is `-5`. If this value is not equal to the value stored in the client, the client will simply refuse to use any data from the API and immediately exit, asking the user to update the client.
 
 Example:
 
