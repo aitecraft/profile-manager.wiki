@@ -67,7 +67,7 @@ The profile root directory. This folder is where Minecraft will run, when your p
 We recommend using something like `<mc_dir>\\my_modpack_id`.
 
 ### `jvm.args`
-The arguments for the Java Virtual Machine (JVM). You do not need to include the `-Xmx` and `-Xms` arguments as those are handled separately (see below - `default_heap_size`).\
+The arguments for the Java Virtual Machine (JVM). You do not need to include the `-Xmx` and `-Xms` arguments as those are handled separately (see above - `jvm_heap_size`).\
 Empty string recommended for 1.17 / Java 16.
 
 ### `jvm.minimum_heap_size`
@@ -79,17 +79,38 @@ The relative path to a file (from the "current directory") containing a Base-64 
 
 # Proprietary Settings
 
-These are settings to enable/disable features of the Profile Manager that while not useful for every modpack, we thought would be great for ours. The settings are specified via a JSON Object, with key **`proprietary`**. This object has 3 keys, and all the keys have boolean values:
-
-### `open_website_option`, `change_skin_option`
-
-Enables a dropdown menu option to open websites. Fetches the URL from the API and opens it in the user's default browser.
-
-Note: You can change the language string and just change this into an option to open any websites of your choosing. We used it for opening our skin website and the Aitecraft website, but you can use it for anything else.
+These are settings to enable/disable features of the Profile Manager that while not useful for every modpack, we thought would be great for ours. The settings are specified via a JSON Object, with key **`proprietary`**. This object has 2 keys, one of which is optional:
 
 ### `open_schematics_folder_option`
 
-Adds a "Open Schematics Folder" option to the dropdown menu. Opens `(Modpack Directory)/schematics` when clicked. Highly recommended if your modpack has Litematica.
+A boolean. Adds a "Open Schematics Folder" option to the "Open" dropdown menu. Opens `(Modpack Directory)/schematics` when clicked. Highly recommended if your modpack has Litematica.
+
+### `links`
+
+An array of strings and objects to describe a custom drop-down menu to open links. The link URLs are fetched from the API. If this key is missing or is an empty array, the drop-down menu will not be created.
+
+```json
+"links": [
+    "change_skin",
+    "website",
+    {
+        "key": "downloads",
+        "content": [
+            {
+                "key": "java",
+                "content": [
+                    "java_win_x64",
+                    "java_win_x86"
+                ]
+            },
+            "launcher"
+        ]
+    }
+]
+```
+The above JSON would get processed into a menu as shown below:
+
+![Links Menu](https://user-images.githubusercontent.com/33386091/195510939-ffdaa105-1cfc-4d2e-80c7-6e0f2bacaaa3.png)
 
 # GUI Settings
 
@@ -125,9 +146,24 @@ These settings can be used to disable/hide certain parts of the GUI. See the Com
     },
     
     "proprietary": {
-        "change_skin_option": true,
-        "open_website_option": true,
-        "open_schematics_folder_option": true
+        "open_schematics_folder_option": true,
+        "links": [
+            "change_skin",
+            "website",
+            {
+                "key": "downloads",
+                "content": [
+                    {
+                        "key": "java",
+                        "content": [
+                            "java_win_x64",
+                            "java_win_x86"
+                        ]
+                    },
+                    "launcher"
+                ]
+            }
+        ]
     },
 
     "gui": {
@@ -141,3 +177,6 @@ These settings can be used to disable/hide certain parts of the GUI. See the Com
     }
 }
 ```
+
+# JWCC Support
+As of version `0.7.0-beta`, `config.json` can have comments & trailing commas in arrays and objects.
