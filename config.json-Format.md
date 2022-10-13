@@ -25,6 +25,9 @@ Sets the default language for the Profile Manager. The value must be an `id` spe
 ### `jvm_heap_size`
 The default heap size for the JVM, in Megabytes. The specified value is used to create the `-Xmx....M` and `-Xms....M` arguments for the JVM.
 
+### `strict_hash_check`
+When set to `true`, files verification will ignore the `ignore_hash_mismatch` value in the Files API and consequently verify all files in your Files API. We recommend keeping this value at `false`.
+
 ### Compatibility Settings
 
 All compatibility features of the profile manager can be toggled by the user. The values here are simply defaults.
@@ -45,6 +48,7 @@ Setting this value to false will also always delete the JAR file in case it exis
     "mc_dir": "<appdata>\\.minecraft",
     "lang": "en",
     "jvm_heap_size": 2048,
+    "strict_hash_check": false,
     
     "compatibility": {
         "profile_name_is_id": true,
@@ -126,6 +130,7 @@ These settings can be used to disable/hide certain parts of the GUI. See the Com
         "mc_dir": "<appdata>\\.minecraft_server",
         "lang": "en",
         "jvm_heap_size": 2048,
+        "strict_hash_check": false,
         
         "compatibility": {
             "profile_name_is_id": true,
