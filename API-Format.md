@@ -16,7 +16,7 @@ Example:
 }
 ```
 
-# Other
+# Links
 This object contains the URLs to the links that can be opened directly from the client.
 Unless you have modified the source code, we request you to use the default value of `source_repo`, which is the URL of this repository.
 
@@ -187,4 +187,4 @@ Example:
 
 # JWCC Support
 
-As of `v0.7.0-beta` or API format version `-3`, the API JSON can have comments & trailing commas in arrays and objects.
+As of version `0.7.0-beta` or API format version `-3`, the API JSON can have comments & trailing commas in arrays and objects.
