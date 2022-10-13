@@ -4,31 +4,33 @@ The API is pretty much what makes the Profile Manager work. It gives information
 Continue reading for detailed information about the API Parameters.
 
 # Metadata
-Unlike the `config.json` which is bundled with the client and is also very unlikely to change in any breaking way, the API Format is definitely not finalized and is bound to change as we add more features. Thus, a metadata object is used to provide the API Format version.
+Unlike the `config.json` which is bundled with the client and is also very unlikely to change in any breaking way, the API format is definitely not finalized and is bound to change as we add more features. Thus, a metadata object is used to provide the API format version.
 
-The current `api_format_version` is `-5`. If this value is not equal to the value stored in the client, the client will simply refuse to use any data from the API and immediately exit, asking the user to update the client.
+The current `api_format_version` is `-3`. If this value is not equal to the value stored in the client, the client will simply refuse to use any data from the API and immediately exit, asking the user to update the client.
 
 Example:
 
 ```json
 "metadata": {
-    "api_format_version": -6
+    "api_format_version": -3
 }
 ```
 
 # Other
-This object contains the URLs to the 3 websites that can be opened directly from the client.
+This object contains the URLs to the links that can be opened directly from the client.
 Unless you have modified the source code, we request you to use the default value of `source_repo`, which is the URL of this repository.
 
 Example:
 
 ```json
-"other": {
+"links": {
     "source_repo": "https://github.com/aitecraft/profile-manager",
     "skin_changer": "https://my_modpack.com/skins/",
     "website": "https://my_modpack.com/"
 }
 ```
+
+Only `source_repo` is required here. The other links are only needed if you have the `proprietary.links` object in `config.json`.
 
 # Latest version
 This is the value that declares the latest version of the modpack. It must be a positive integer, other values may work but are not supported. As you update the files or fabric or optimizer mods, make sure to increment this value so the client knows that it needs to update.
@@ -44,12 +46,24 @@ Example:
 ```
 
 # Modrinth API Endpoint
-This specifies the root endpoint to the Modrinth API for use when processing `modrinth` provider files.
+This specifies the root endpoint to the Modrinth API (v2) for use when processing `modrinth` provider files.
 
 Example:
 ```json
-"modrinth_api_endpoint": "https://api.modrinth.com/api/v1/"
+"modrinth_api_endpoint": "https://api.modrinth.com/v2/"
 ```
+
+Must have a trailing backslash.
+
+# CurseForge API Endpoint
+This specifies the root endpoint to the CurseForge API for use when processing `curseforge` provider files.
+
+Example:
+```json
+"curseforge_api_endpoint": "https://api.curse.tools/v1/cf/"
+```
+
+Must have a trailing backslash.
 
 # Fabric Configuration
 The client needs a lot of information so that it can install Fabric. This object lets the client know if to install Fabric, which version of Fabric to install and from where.
@@ -132,16 +146,17 @@ Example:
 ```json
 {
     "metadata": {
-        "api_format_version": -6
+        "api_format_version": -3
     },
-    "other": {
+    "links": {
         "source_repo": "https://github.com/aitecraft/profile-manager",
         "skin_changer": "https://my_modpack.com/skins/",
         "website": "https://my_modpack.com/"
     },
     "latest_version": 6,
     "files_api_endpoint": "https://my_modpack.com/pm/api/files/index.json",
-    "modrinth_api_endpoint": "https://api.modrinth.com/api/v1/",
+    "modrinth_api_endpoint": "https://api.modrinth.com/v2/",
+    "curseforge_api_endpoint": "https://api.curse.tools/v1/cf/",
     "fabric": {
         "last_updated_version": 4,
         "install": true,
@@ -169,3 +184,7 @@ Example:
     }
 }
 ```
+
+# JWCC Support
+
+As of `v0.7.0-beta` or API format version `-3`, the API JSON can have comments & trailing commas in arrays and objects.
